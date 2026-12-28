@@ -44,6 +44,12 @@ button.blue:hover{background:var(--blue-d)}
 button.red{color:var(--red);background:#fff;border-color:#e9c4c6}
 button.red:hover{background:var(--red-50)}
 
+.btn{display:inline-block;margin:0;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none;line-height:1.6}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:var(--green-d)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue-d)}
+.vh{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;overflow:hidden}
+.btn:has(+.vh:focus-visible){outline:3px solid var(--green-l);outline-offset:2px}
+
 /* التنقل */
 .wrap{max-width:1200px;margin:0 auto;padding:18px 16px 40px}
 .section-switch{display:grid;grid-template-columns:repeat(3,1fr);background:var(--green-100);border-radius:12px;padding:5px;gap:5px;margin-bottom:18px}
@@ -126,7 +132,11 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;background:v
 .ap-org{font-size:13px;font-weight:600;color:var(--blue-d)}
 .approvals img{height:68px;width:auto;margin-top:8px}
 
-/* خطة النشاط وكشف التسليم */
+/* خطة السلامة وكشف التسليم */
+.plan-empty{margin:14px 0 0;padding:34px 18px;text-align:center;background:var(--green-50);border:2px dashed var(--green-l);border-radius:10px;color:var(--green-d)}
+.plan-file{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--blue-50);border-radius:8px;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}
+.plan-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
+.plan-pdf{display:block;width:100%;height:80vh;border:1px solid var(--line);border-radius:8px;margin-bottom:14px}
 .current-week-box{background:var(--green-100);color:var(--green-d);border-radius:10px;padding:16px 18px;font-size:17px}
 .current-week-box b{font-size:19px}.current-week-box .ghint{color:var(--green-d);font-size:14px}
 .plan-table{width:100%;border-collapse:collapse;font-size:14px}
@@ -156,7 +166,7 @@ body.in-plan .bar .actions,body.in-plan .mobile-savebar{display:none}
  .barin{padding:12px}.bar .actions{display:none}
  .brand{gap:12px}.brand img{width:88px}.brand>div{padding-right:12px}.brand h1{font-size:17px}.brand small{font-size:12.5px}
  .wrap{padding:12px 10px 24px}
- .section-switch{position:sticky;top:0;z-index:4;margin-bottom:12px}.sec-btn{font-size:14px;padding:10px 4px}
+ .section-switch{position:sticky;top:0;z-index:4;margin-bottom:12px}.sec-btn{font-size:13.5px;line-height:1.45;padding:8px 4px;text-wrap:balance}.plan-pdf{display:none}
  .tabs button,.tabs button.main{flex:1;padding:10px 4px;font-size:13.5px}
  .layout,.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.card{padding:14px}
  input,textarea,select{font-size:16px;min-height:46px}
@@ -187,7 +197,7 @@ body.in-plan .bar .actions,body.in-plan .mobile-savebar{display:none}
 </style></head><body>
 <div id="appRoot">
 <header class="bar"><div class="barin"><div class="brand"><img data-logo="moe" alt="شعار وزارة التعليم"><div><h1 id="siteTitleText">نظام تقارير الأمن والسلامة المدرسية</h1><small id="siteSubText">نموذج ديناميكي لتوثيق البرامج (إشراف الأستاذ تقي اليوسف)</small></div></div><div class="actions"><button class="main" onclick="headerNew()">إنشاء تقرير جديد</button><button class="blue" onclick="headerCopy()">نسخ تقرير سابق</button><button onclick="headerSave()">حفظ البيانات</button></div></div></header>
-<main class="wrap"><div class="section-switch"><button id="secBtnActivity" class="sec-btn on" onclick="switchSection('activity')">تقارير السلامة</button><button id="secBtnRadio" class="sec-btn" onclick="switchSection('radio')">جولات الفحص</button><button id="secBtnPlan" class="sec-btn" onclick="switchSection('plan')">خطة السلامة</button></div>
+<main class="wrap"><div class="section-switch"><button id="secBtnActivity" class="sec-btn on" onclick="switchSection('activity')">تقارير السلامة - الأنشطة المدرسية</button><button id="secBtnRadio" class="sec-btn" onclick="switchSection('radio')">تقارير السلامة - الإذاعة</button><button id="secBtnPlan" class="sec-btn" onclick="switchSection('plan')">خطة السلامة</button></div>
 <div id="pane-activity" class="section-pane on"><div class="hint">بعد فتح المعاينة اضغط «حفظ PDF» لتنزيل التقرير في صفحة A4 واحدة، أو «مشاركة» لإرساله إلى تطبيق آخر.</div><div class="tabs"><button class="main" data-tab="entry">إدخال البيانات</button><button data-tab="preview">معاينة التقرير</button><button data-tab="settings">إعدادات النموذج</button></div>
 <section id="entry" class="panel on entryPanel"><div class="layout"><div><div class="card synced-entry"><h2>بيانات التقرير كما ستظهر في التقرير النهائي</h2>
 <div class="report-heading-fields"><div class="full"><label>عنوان التقرير</label><input id="title" value="تقرير تنفيذ برنامج"></div><div><label>الفصل الدراسي</label><select id="term"><option>الفصل الدراسي الأول</option><option>الفصل الدراسي الثاني</option></select></div><div><label>العام الدراسي</label><select id="year"></select></div></div>
@@ -218,7 +228,7 @@ body.in-plan .bar .actions,body.in-plan .mobile-savebar{display:none}
 </table>
 <div class="section evidence-title">الشواهد</div><div id="rEvidence" class="egrid template-evidence"></div>
 <div class="approvals"><div><div class="ap-role">منسق اللجنة</div><div class="ap-name">تقي مهدي اليوسف</div><div class="ap-org">لجنة الأمن والسلامة المدرسية</div></div><div><div class="ap-role">مدير المدرسة</div><img data-logo="principal" alt="محمد بن سعيد الزهراني مع توقيعه"></div></div></article></div></div></section>
-<section id="settings" class="panel settingsPanel"><div class="card"><h2>إعدادات قالب الموقع (خاص بقسم تقارير السلامة)</h2><p class="muted">يظهر هذا العنوان والسطر الفرعي أعلى الموقع عند عرض قسم تقارير السلامة فقط، ولا يؤثر على قسم جولات الفحص.</p><label>العنوان الرئيسي للموقع</label><input id="siteTitle" placeholder="نظام تقارير الأمن والسلامة المدرسية"><label>السطر الفرعي</label><input id="siteSub" placeholder="نموذج ديناميكي لتوثيق البرامج (إشراف الأستاذ تقي اليوسف)"><div class="preview-actions actions" style="margin-top:10px"><button id="siteSaveBtn" class="main" onclick="saveSiteSettings()">حفظ إعدادات القالب</button></div></div><div class="card"><h2>اعتمادات التقرير</h2><p class="fixed-note">يظهر أسفل كل تقرير: منسق اللجنة تقي مهدي اليوسف (لجنة الأمن والسلامة المدرسية) على اليمين، ومدير المدرسة محمد بن سعيد الزهراني مع توقيعه على اليسار.</p></div><div class="card"><h2>تخصيص قالب التقرير</h2><p class="muted">تعديل نصوص الحقول الحالية (مثل الفترة ونوع البرنامج)، وإضافة أعمدة جديدة للنموذج والتقرير.</p><div id="tplLabels"></div><div class="preview-actions actions" style="margin-top:10px"><button id="tplSaveBtn" class="main" onclick="ACT.saveTemplateLabels()">حفظ نصوص الحقول</button></div><hr class="rule"><label>إضافة عمود جديد</label><div style="display:flex;gap:8px"><input id="tplNewLabel" placeholder="اسم الحقل الجديد" style="flex:1"><button id="tplAddBtn" class="blue" onclick="ACT.addTemplateColumn()">+ إضافة عمود</button></div><div id="tplExtraList" style="margin-top:10px"></div><hr class="rule"><label>لون خلفية التقرير</label><input type="color" id="tplBg" value="#ffffff" oninput="ACT.applyColors()"><label style="margin-top:8px;display:block">لون جدول البيانات</label><input type="color" id="tplTableBg" value="#f3f9fc" oninput="ACT.applyColors()"></div></section></div>
+<section id="settings" class="panel settingsPanel"><div class="card"><h2>إعدادات قالب الموقع (خاص بقسم الأنشطة)</h2><p class="muted">يظهر هذا العنوان والسطر الفرعي أعلى الموقع عند عرض قسم الأنشطة فقط، ولا يؤثر على قسم الإذاعة.</p><label>العنوان الرئيسي للموقع</label><input id="siteTitle" placeholder="نظام تقارير الأمن والسلامة المدرسية"><label>السطر الفرعي</label><input id="siteSub" placeholder="نموذج ديناميكي لتوثيق البرامج (إشراف الأستاذ تقي اليوسف)"><div class="preview-actions actions" style="margin-top:10px"><button id="siteSaveBtn" class="main" onclick="saveSiteSettings()">حفظ إعدادات القالب</button></div></div><div class="card"><h2>اعتمادات التقرير</h2><p class="fixed-note">يظهر أسفل كل تقرير: منسق اللجنة تقي مهدي اليوسف (لجنة الأمن والسلامة المدرسية) على اليمين، ومدير المدرسة محمد بن سعيد الزهراني مع توقيعه على اليسار.</p></div><div class="card"><h2>تخصيص قالب التقرير</h2><p class="muted">تعديل نصوص الحقول الحالية (مثل الفترة ونوع البرنامج)، وإضافة أعمدة جديدة للنموذج والتقرير.</p><div id="tplLabels"></div><div class="preview-actions actions" style="margin-top:10px"><button id="tplSaveBtn" class="main" onclick="ACT.saveTemplateLabels()">حفظ نصوص الحقول</button></div><hr class="rule"><label>إضافة عمود جديد</label><div style="display:flex;gap:8px"><input id="tplNewLabel" placeholder="اسم الحقل الجديد" style="flex:1"><button id="tplAddBtn" class="blue" onclick="ACT.addTemplateColumn()">+ إضافة عمود</button></div><div id="tplExtraList" style="margin-top:10px"></div><hr class="rule"><label>لون خلفية التقرير</label><input type="color" id="tplBg" value="#ffffff" oninput="ACT.applyColors()"><label style="margin-top:8px;display:block">لون جدول البيانات</label><input type="color" id="tplTableBg" value="#f3f9fc" oninput="ACT.applyColors()"></div></section></div>
 <div id="pane-radio" class="section-pane"><div class="hint">بعد فتح المعاينة اضغط «حفظ PDF» لتنزيل التقرير في صفحة A4 واحدة، أو «مشاركة» لإرساله إلى تطبيق آخر.</div><div class="tabs"><button class="main" data-tab="b_entry">إدخال البيانات</button><button data-tab="b_preview">معاينة التقرير</button><button data-tab="b_settings">إعدادات النموذج</button></div>
 <section id="b_entry" class="panel on entryPanel"><div class="layout"><div><div class="card synced-entry"><h2>بيانات التقرير كما ستظهر في التقرير النهائي</h2>
 <div class="report-heading-fields"><div class="full"><label>عنوان التقرير</label><input id="b_title" value="تقرير تنفيذ برنامج"></div><div><label>الفصل الدراسي</label><select id="b_term"><option>الفصل الدراسي الأول</option><option>الفصل الدراسي الثاني</option></select></div><div><label>العام الدراسي</label><select id="b_year"></select></div></div>
@@ -251,9 +261,9 @@ body.in-plan .bar .actions,body.in-plan .mobile-savebar{display:none}
 </table>
 <div class="section evidence-title">الشواهد</div><div id="b_rEvidence" class="egrid template-evidence"></div>
 <div class="approvals"><div><div class="ap-role">منسق اللجنة</div><div class="ap-name">تقي مهدي اليوسف</div><div class="ap-org">لجنة الأمن والسلامة المدرسية</div></div><div><div class="ap-role">مدير المدرسة</div><img data-logo="principal" alt="محمد بن سعيد الزهراني مع توقيعه"></div></div></article></div></div></section>
-<section id="b_settings" class="panel settingsPanel"><div class="card"><h2>إعدادات قالب الموقع (خاص بقسم جولات الفحص)</h2><p class="muted">يظهر هذا العنوان والسطر الفرعي أعلى الموقع عند عرض قسم جولات الفحص فقط، ولا يؤثر على قسم تقارير السلامة.</p><label>العنوان الرئيسي للموقع</label><input id="b_siteTitle" placeholder="نظام تقارير الأمن والسلامة المدرسية"><label>السطر الفرعي</label><input id="b_siteSub" placeholder="نموذج ديناميكي لتوثيق البرامج (إشراف الأستاذ تقي اليوسف)"><div class="preview-actions actions" style="margin-top:10px"><button id="b_siteSaveBtn" class="main" onclick="saveSiteSettingsRadio()">حفظ إعدادات القالب</button></div></div><div class="card"><h2>اعتمادات التقرير</h2><p class="fixed-note">يظهر أسفل كل تقرير: منسق اللجنة تقي مهدي اليوسف (لجنة الأمن والسلامة المدرسية) على اليمين، ومدير المدرسة محمد بن سعيد الزهراني مع توقيعه على اليسار.</p></div><div class="card"><h2>تخصيص قالب التقرير</h2><p class="muted">تعديل نصوص الحقول الحالية (مثل الفترة ونوع البرنامج)، وإضافة أعمدة جديدة للنموذج والتقرير.</p><div id="b_tplLabels"></div><div class="preview-actions actions" style="margin-top:10px"><button id="b_tplSaveBtn" class="main" onclick="RADIO.saveTemplateLabels()">حفظ نصوص الحقول</button></div><hr class="rule"><label>إضافة عمود جديد</label><div style="display:flex;gap:8px"><input id="b_tplNewLabel" placeholder="اسم الحقل الجديد" style="flex:1"><button id="b_tplAddBtn" class="blue" onclick="RADIO.addTemplateColumn()">+ إضافة عمود</button></div><div id="b_tplExtraList" style="margin-top:10px"></div><hr class="rule"><label>لون خلفية التقرير</label><input type="color" id="b_tplBg" value="#ffffff" oninput="RADIO.applyColors()"><label style="margin-top:8px;display:block">لون جدول البيانات</label><input type="color" id="b_tplTableBg" value="#f3f9fc" oninput="RADIO.applyColors()"></div></section></div>
+<section id="b_settings" class="panel settingsPanel"><div class="card"><h2>إعدادات قالب الموقع (خاص بقسم الإذاعة)</h2><p class="muted">يظهر هذا العنوان والسطر الفرعي أعلى الموقع عند عرض قسم الإذاعة فقط، ولا يؤثر على قسم الأنشطة.</p><label>العنوان الرئيسي للموقع</label><input id="b_siteTitle" placeholder="نظام تقارير الأمن والسلامة المدرسية"><label>السطر الفرعي</label><input id="b_siteSub" placeholder="نموذج ديناميكي لتوثيق البرامج (إشراف الأستاذ تقي اليوسف)"><div class="preview-actions actions" style="margin-top:10px"><button id="b_siteSaveBtn" class="main" onclick="saveSiteSettingsRadio()">حفظ إعدادات القالب</button></div></div><div class="card"><h2>اعتمادات التقرير</h2><p class="fixed-note">يظهر أسفل كل تقرير: منسق اللجنة تقي مهدي اليوسف (لجنة الأمن والسلامة المدرسية) على اليمين، ومدير المدرسة محمد بن سعيد الزهراني مع توقيعه على اليسار.</p></div><div class="card"><h2>تخصيص قالب التقرير</h2><p class="muted">تعديل نصوص الحقول الحالية (مثل الفترة ونوع البرنامج)، وإضافة أعمدة جديدة للنموذج والتقرير.</p><div id="b_tplLabels"></div><div class="preview-actions actions" style="margin-top:10px"><button id="b_tplSaveBtn" class="main" onclick="RADIO.saveTemplateLabels()">حفظ نصوص الحقول</button></div><hr class="rule"><label>إضافة عمود جديد</label><div style="display:flex;gap:8px"><input id="b_tplNewLabel" placeholder="اسم الحقل الجديد" style="flex:1"><button id="b_tplAddBtn" class="blue" onclick="RADIO.addTemplateColumn()">+ إضافة عمود</button></div><div id="b_tplExtraList" style="margin-top:10px"></div><hr class="rule"><label>لون خلفية التقرير</label><input type="color" id="b_tplBg" value="#ffffff" oninput="RADIO.applyColors()"><label style="margin-top:8px;display:block">لون جدول البيانات</label><input type="color" id="b_tplTableBg" value="#f3f9fc" oninput="RADIO.applyColors()"></div></section></div>
 
-<div id="pane-plan" class="section-pane"><div class="card" id="planWeekCard"><h2>خطة هذا الأسبوع</h2><div id="planCurrentWeek" class="current-week-box">—</div></div><div class="card print-target" id="planTableCard"><h2>خطة السلامة - الفصل الدراسي <span id="planYearLabel"></span></h2><div class="preview-actions actions"><button class="blue" onclick="PLAN.print('planTableCard')">طباعة الخطة</button><button id="planEditBtn" onclick="PLAN.toggleEdit('editPlan')">تعديل الخطة</button></div><div style="overflow:auto"><table class="plan-table" id="planTable"></table></div><div id="planAdmin" style="margin-top:14px;display:none"><hr class="rule"><div class="grid"><div><label>السنة الدراسية الهجرية للخطة</label><input id="planYearInput" type="number" min="1448" step="1"></div></div><div class="preview-actions actions" style="margin-top:10px"><button class="main" onclick="PLAN.saveMeta()">حفظ إعدادات الخطة</button><button class="blue" onclick="PLAN.addWeek()">+ إضافة أسبوع</button></div></div></div><div class="card print-target" id="teacherLogCard"><div class="teacherlog-head"><img data-logo="moe" class="teacherlog-logo" alt="شعار وزارة التعليم"><div id="logBannerTitle" class="teacherlog-banner">كشف تسليم تقرير البرنامج</div></div><div class="grid no-print" style="margin-bottom:10px"><div><label>اختيار الأسبوع</label><select id="logWeekSelect" onchange="PLAN.renderLog()"></select></div></div><div class="preview-actions actions"><button class="blue" onclick="PLAN.print('teacherLogCard')">طباعة الكشف</button><button id="logEditBtn" onclick="PLAN.toggleEdit('editLog')">تعديل الكشف</button><button id="logAddBtn" class="main" onclick="PLAN.addTeacher()" style="display:none">+ إضافة معلم</button><button id="logRestoreBtn" class="blue" onclick="PLAN.restoreDefaultTeachers()" style="display:none">استعادة الأسماء</button></div><div id="teacherLogWeeks"></div></div></div>
+<div id="pane-plan" class="section-pane"><div class="card" id="planWeekCard"><h2>خطة هذا الأسبوع</h2><div id="planCurrentWeek" class="current-week-box">—</div></div><div class="card print-target" id="planTableCard"><h2>خطة السلامة - الفصل الدراسي <span id="planYearLabel"></span></h2><div class="preview-actions actions"><label class="btn main no-print" for="planFile">رفع الخطة كاملة</label><input id="planFile" class="vh" type="file" accept="application/pdf,image/png,image/jpeg,image/webp"><button class="blue" onclick="PLAN.setLink()">إضافة رابط الخطة</button><button id="planEditBtn" onclick="PLAN.toggleEdit('editPlan')">تعبئة الخطة</button><button id="planPrintBtn" class="blue" onclick="PLAN.print('planTableCard')">طباعة الخطة</button></div><p id="planEmpty" class="plan-empty">الخطة فارغة. ارفع ملف الخطة كاملًا (PDF أو صورة)، أو أضف رابطها، أو اضغط «تعبئة الخطة» لإدخال الأسابيع.</p><div id="planLinkBox" class="no-print"></div><div id="planFileBox" class="no-print"></div><div id="planTableWrap" style="overflow:auto"><table class="plan-table" id="planTable"></table></div><div id="planAdmin" style="margin-top:14px;display:none"><hr class="rule"><div class="grid"><div><label>السنة الدراسية الهجرية للخطة</label><input id="planYearInput" type="number" min="1448" step="1"></div></div><div class="preview-actions actions" style="margin-top:10px"><button class="main" onclick="PLAN.saveMeta()">حفظ إعدادات الخطة</button><button class="blue" onclick="PLAN.addWeek()">+ إضافة أسبوع</button></div></div></div><div class="card print-target" id="teacherLogCard"><div class="teacherlog-head"><img data-logo="moe" class="teacherlog-logo" alt="شعار وزارة التعليم"><div id="logBannerTitle" class="teacherlog-banner">كشف تسليم تقرير البرنامج</div></div><div class="grid no-print" style="margin-bottom:10px"><div><label>اختيار الأسبوع</label><select id="logWeekSelect" onchange="PLAN.renderLog()"></select></div></div><div class="preview-actions actions"><button class="blue" onclick="PLAN.print('teacherLogCard')">طباعة الكشف</button><button id="logEditBtn" onclick="PLAN.toggleEdit('editLog')">تعديل الكشف</button><button id="logAddBtn" class="main" onclick="PLAN.addTeacher()" style="display:none">+ إضافة معلم</button><button id="logRestoreBtn" class="blue" onclick="PLAN.restoreDefaultTeachers()" style="display:none">استعادة الأسماء</button></div><div id="teacherLogWeeks"></div></div></div>
 
 </main></div>
 <script>
@@ -357,8 +367,8 @@ window.addEventListener('resize',fit);window.addEventListener('orientationchange
 return {openReport,delReport,setCaption,removeEv,savePdf,shareReport,refresh,renderReportEv,renderHistory,renderEv,fit,schedulePdf,init,saveReport,createNew,copyReport,saveTemplateLabels,addTemplateColumn,removeTemplateColumn,applyColors}
 }
 
-const ACT = makeSection({pfx:'',varName:'ACT',key:'safety_school_activity_reports_v2',ids:['title','program','period','type','target','count','presenter','supervisor','term','year','goals'],hasPlace:false,defaultTitle:'تقرير تنفيذ برنامج',filePrefix:'سلامة',dynamicDates:true,fieldLabels:{program:'اسم البرنامج / الفعالية',period:'الفترة',type:'نوع البرنامج',target:'الفئة المستهدفة',count:'العدد',goals:'أهداف البرنامج',presenter:'مقدم البرنامج',supervisor:'إشراف'}});
-const RADIO = makeSection({pfx:'b_',varName:'RADIO',key:'safety_school_radio_reports_v1',ids:['title','program','period','type','target','count','presenter','supervisor','term','year','goals','place'],hasPlace:true,defaultTitle:'تقرير تنفيذ برنامج',filePrefix:'جولة-فحص',dynamicDates:true,fieldLabels:{program:'اسم البرنامج / الفعالية',period:'الفترة',type:'نوع البرنامج',target:'الفئة المستهدفة',count:'العدد',goals:'أهداف البرنامج',presenter:'مقدم البرنامج',supervisor:'إشراف',place:'المكان'}});
+const ACT = makeSection({pfx:'',varName:'ACT',key:'safety_school_activity_reports_v2',ids:['title','program','period','type','target','count','presenter','supervisor','term','year','goals'],hasPlace:false,defaultTitle:'تقرير تنفيذ برنامج',filePrefix:'سلامة-أنشطة',dynamicDates:true,fieldLabels:{program:'اسم البرنامج / الفعالية',period:'الفترة',type:'نوع البرنامج',target:'الفئة المستهدفة',count:'العدد',goals:'أهداف البرنامج',presenter:'مقدم البرنامج',supervisor:'إشراف'}});
+const RADIO = makeSection({pfx:'b_',varName:'RADIO',key:'safety_school_radio_reports_v1',ids:['title','program','period','type','target','count','presenter','supervisor','term','year','goals','place'],hasPlace:true,defaultTitle:'تقرير تنفيذ برنامج',filePrefix:'سلامة-إذاعة',dynamicDates:true,fieldLabels:{program:'اسم البرنامج / الفعالية',period:'الفترة',type:'نوع البرنامج',target:'الفئة المستهدفة',count:'العدد',goals:'أهداف البرنامج',presenter:'مقدم البرنامج',supervisor:'إشراف',place:'المكان'}});
 
 let activeSection='activity';
 function curSec(){return activeSection==='radio'?RADIO:ACT}
@@ -380,39 +390,17 @@ const sr=readSite(SITE_KEY_RADIO),tir=$('#b_siteTitle'),tsr=$('#b_siteSub');if(t
 renderHeaderForActiveSection()}
 function saveSiteSettings(silent){const ti=$('#siteTitle'),ts=$('#siteSub'),t=(ti?ti.value.trim():'')||SITE_DEFAULT_TITLE,sub=(ts?ts.value.trim():'')||'';
 try{localStorage.setItem(SITE_KEY,JSON.stringify({title:t,sub:sub}))}catch(e){return alert('تعذّر الحفظ: مساحة التخزين ممتلئة.')}
-renderHeaderForActiveSection();if(!silent)alert('تم حفظ إعدادات القالب الخاصة بقسم تقارير السلامة.')}
+renderHeaderForActiveSection();if(!silent)alert('تم حفظ إعدادات القالب الخاصة بقسم الأنشطة.')}
 function saveSiteSettingsRadio(silent){const ti=$('#b_siteTitle'),ts=$('#b_siteSub'),t=(ti?ti.value.trim():'')||SITE_DEFAULT_TITLE,sub=(ts?ts.value.trim():'')||'';
 try{localStorage.setItem(SITE_KEY_RADIO,JSON.stringify({title:t,sub:sub}))}catch(e){return alert('تعذّر الحفظ: مساحة التخزين ممتلئة.')}
-renderHeaderForActiveSection();if(!silent)alert('تم حفظ إعدادات القالب الخاصة بقسم جولات الفحص.')}
-const PLAN_KEY='safety_school_activity_plan_v1',PLAN_LOG_KEY='safety_school_activity_teacherlog_v1';
+renderHeaderForActiveSection();if(!silent)alert('تم حفظ إعدادات القالب الخاصة بقسم الإذاعة.')}
+const PLAN_KEY='safety_plan_v2',PLAN_LOG_KEY='safety_school_activity_teacherlog_v1';
 function hijriToGregorian(hy,hm,hd){const todayHy=hijriYearNow();let anchor=new Date();anchor.setDate(anchor.getDate()+Math.round((hy-todayHy)*354.367));
 const fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});
 function hp(d){const parts=fmt.formatToParts(d),o={};parts.forEach(p=>{if(p.type!=='literal')o[p.type]=parseInt(p.value,10)});return o}
 for(const span of[25,200]){for(let delta=-span;delta<=span;delta++){const d=new Date(anchor);d.setDate(d.getDate()+delta);const h=hp(d);if(h.year===hy&&h.month===hm&&h.day===hd)return d}}
 return null}
 function ymd(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
-function planDefaultWeeks(){return[
-{id:'w1',label:'الأسبوع الأول',fm:3,fd:10,tm:3,td:14,topic:'أسبوع التهيئة',holiday:false},
-{id:'w2',label:'الأسبوع الثاني',fm:3,fd:17,tm:3,td:21,topic:'وطني في قلبي',holiday:false},
-{id:'w3',label:'الأسبوع الثالث',fm:3,fd:24,tm:3,td:28,topic:'وطني في قلبي',holiday:false},
-{id:'w4',label:'الأسبوع الرابع',fm:4,fd:2,tm:4,td:6,topic:'مهارات طموحة',holiday:false},
-{id:'w5',label:'الأسبوع الخامس',fm:4,fd:9,tm:4,td:13,topic:'اليوم الوطني',holiday:false},
-{id:'w6',label:'الأسبوع السادس',fm:4,fd:16,tm:4,td:20,topic:'اليوم الوطني',holiday:false},
-{id:'w7',label:'الأسبوع السابع',fm:4,fd:23,tm:4,td:27,topic:'يوم المعلم العالمي',holiday:false},
-{id:'w8',label:'الأسبوع الثامن',fm:4,fd:30,tm:5,td:4,topic:'مهارات طموحة',holiday:false},
-{id:'w9',label:'الأسبوع التاسع',fm:5,fd:7,tm:5,td:11,topic:'الثقافة الإعلامية',holiday:false},
-{id:'w10',label:'الأسبوع العاشر',fm:5,fd:14,tm:5,td:18,topic:'الثقافة الإعلامية',holiday:false},
-{id:'w11',label:'الأسبوع الحادي عشر',fm:5,fd:21,tm:5,td:25,topic:'الرياضة والترفيه الإلكتروني',holiday:false},
-{id:'w12',label:'الأسبوع الثاني عشر',fm:5,fd:28,tm:6,td:2,topic:'الرياضة والترفيه الإلكتروني',holiday:false},
-{id:'w13',label:'الأسبوع الثالث عشر',fm:6,fd:5,tm:6,td:9,topic:'يوم التسامح العالمي',holiday:false},
-{id:'w13h',label:'إجازة الخريف',fm:6,fd:12,tm:6,td:16,topic:'إجازة الخريف',holiday:true},
-{id:'w14',label:'الأسبوع الرابع عشر',fm:6,fd:19,tm:6,td:23,topic:'اليوم العالمي للطفل',holiday:false},
-{id:'w15',label:'الأسبوع الخامس عشر',fm:6,fd:26,tm:7,td:1,topic:'اليوم العالمي لذوي الإعاقة',holiday:false},
-{id:'w16',label:'الأسبوع السادس عشر',fm:7,fd:4,tm:7,td:8,topic:'الرياضة والترفيه الإلكتروني',holiday:false},
-{id:'w17',label:'الأسبوع السابع عشر',fm:7,fd:11,tm:7,td:15,topic:'الرياضة والترفيه الإلكتروني',holiday:false},
-{id:'w18',label:'الأسبوع الثامن عشر',fm:7,fd:18,tm:7,td:22,topic:'اليوم العالمي للغة العربية',holiday:false},
-{id:'w19',label:'الأسبوع التاسع عشر',fm:7,fd:25,tm:7,td:29,topic:'اختبارات تحريرية نهائية',holiday:false}
-]}
 function planDefaultLog(){return[
 {name:'حسين أبوعتابة',cls:'رابع/1',weekStatus:{},weekNote:{}},
 {name:'زكي الفلفل',cls:'رابع/2',weekStatus:{},weekNote:{}},
@@ -435,13 +423,26 @@ function planDefaultLog(){return[
 {name:'حسين لطف الله',cls:'سادس/5',weekStatus:{},weekNote:{}},
 {name:'حسين بوشفيع',cls:'سادس/6',weekStatus:{},weekNote:{}}
 ]}
+function planStore(mode,op){return new Promise((res,rej)=>{const o=indexedDB.open('safety_plan_files',1);o.onupgradeneeded=()=>o.result.createObjectStore('files');o.onerror=()=>rej(o.error);
+o.onsuccess=()=>{const db=o.result,t=db.transaction('files',mode),q=op(t.objectStore('files'));t.oncomplete=()=>{db.close();res(q.result)};t.onerror=t.onabort=()=>{db.close();rej(t.error)}}})}
 const PLAN={
 data:null,log:null,editPlan:false,editLog:false,
-load(){try{const t=JSON.parse(localStorage.getItem(PLAN_KEY));if(t&&typeof t==='object'&&Array.isArray(t.weeks))return t}catch(e){}return{year:1448,weeks:planDefaultWeeks()}},
+load(){try{const t=JSON.parse(localStorage.getItem(PLAN_KEY));if(t&&typeof t==='object'&&Array.isArray(t.weeks))return t}catch(e){}return{year:1448,weeks:[]}},
 save(){try{localStorage.setItem(PLAN_KEY,JSON.stringify(this.data))}catch(e){alert('تعذّر حفظ الخطة: مساحة التخزين ممتلئة.')}},
 loadLog(){try{const t=JSON.parse(localStorage.getItem(PLAN_LOG_KEY));if(Array.isArray(t)){t.forEach(x=>{if(!x.weekStatus||typeof x.weekStatus!=='object')x.weekStatus={};if(!x.weekNote||typeof x.weekNote!=='object')x.weekNote={}});return t}}catch(e){}return planDefaultLog()},
 saveLog(){try{localStorage.setItem(PLAN_LOG_KEY,JSON.stringify(this.log))}catch(e){alert('تعذّر حفظ الكشف: مساحة التخزين ممتلئة.')}},
-init(){this.data=this.load();this.log=this.loadLog()},
+init(){this.data=this.load();this.log=this.loadLog();planStore('readonly',s=>s.get('plan')).then(f=>this.showFile(f)).catch(()=>{});
+g('planFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type))return alert('اختر ملف PDF أو صورة.');
+if(this.file&&!confirm('استبدال ملف الخطة الحالي؟'))return;let rec;
+try{rec={name:f.name,type:f.type,data:await f.arrayBuffer()};await planStore('readwrite',s=>s.put(rec,'plan'))}catch(err){return alert('تعذّر حفظ ملف الخطة في هذا المتصفح. جرّب ملفًا أصغر.')}this.showFile(rec)}},
+file:null,fileUrl:'',
+setLink(){let v=prompt('الصق رابط خطة السلامة:',this.data.link||'');if(v===null)return;v=v.trim();if(!v)return;if(!/^https?:/i.test(v))v='https://'+v;
+let u;try{u=new URL(v)}catch(e){}if(!u||!/^https?:$/.test(u.protocol)||!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname))return alert('الرابط غير صحيح. انسخه كاملًا والصقه مرة أخرى.');this.data.link=u.href;this.save();this.render()},
+removeLink(){if(!confirm('حذف رابط الخطة؟'))return;delete this.data.link;this.save();this.render()},
+renderLink(){const l=this.data.link;g('planLinkBox').innerHTML=l&&/^https?:/.test(l)?`<div class="plan-file"><b>رابط خطة السلامة</b><div class="actions"><a class="btn blue" href="${esc(l)}" target="_blank" rel="noopener noreferrer">فتح الرابط</a><button class="red" onclick="PLAN.removeLink()">حذف الرابط</button></div></div>`:''},
+showFile(f){if(this.fileUrl)URL.revokeObjectURL(this.fileUrl);this.file=f||null;this.fileUrl=f?URL.createObjectURL(new Blob([f.data],{type:f.type})):'';
+g('planFileBox').innerHTML=f?`<div class="plan-file"><b>${esc(f.name)}</b><div class="actions"><a class="btn blue" href="${this.fileUrl}" target="_blank" rel="noopener">فتح الملف</a><button class="red" onclick="PLAN.removeFile()">حذف الملف</button></div></div>`+(f.type==='application/pdf'?`<iframe class="plan-pdf" src="${this.fileUrl}" title="ملف خطة السلامة"></iframe>`:`<img class="plan-img" src="${this.fileUrl}" alt="خطة السلامة">`):'';this.render()},
+async removeFile(){if(!confirm('حذف ملف الخطة؟'))return;try{await planStore('readwrite',s=>s.delete('plan'))}catch(e){return alert('تعذّر حذف الملف.')}this.showFile(null)},
 rangesCache:null,rangesKey:'',
 ranges(){const key=this.data.year+':'+this.data.weeks.map(w=>[w.fm,w.fd,w.tm,w.td].join(',')).join('|');if(this.rangesCache&&this.rangesKey===key)return this.rangesCache;
 const r=this.data.weeks.map(w=>{const from=(w.fm&&w.fd)?hijriToGregorian(this.data.year,w.fm,w.fd):null,to=(w.tm&&w.td)?hijriToGregorian(this.data.year,w.tm,w.td):null;return{from,to}});
@@ -503,10 +504,10 @@ html+=`<tr><td>${i+1}</td><td>${esc(t.name)}</td><td>${esc(t.cls||'')}</td><td>$
 }});
 html+='</table></div>';
 host.innerHTML=html},
-editWeek(el){const i=+el.dataset.i,f=el.dataset.f,w=this.data.weeks[i];if(!w)return;w[f]=(f==='label'||f==='topic')?el.value:parseInt(el.value,10)||null;this.rangesCache=null;this.save();this.renderCurrentWeek();this.renderTable()},
-addWeek(){this.data.weeks.push({id:'w'+Date.now().toString(36),label:'أسبوع جديد',fm:null,fd:null,tm:null,td:null,topic:'',holiday:false});this.rangesCache=null;this.save();this.renderTable()},
-removeWeek(i){if(!confirm('حذف هذا الأسبوع من الخطة؟'))return;this.data.weeks.splice(i,1);this.rangesCache=null;this.save();this.renderCurrentWeek();this.renderTable()},
-editTeacher(el){const i=+el.dataset.i,f=el.dataset.f,t=this.log[i];if(!t)return;t[f]=el.value;this.saveLog();this.renderLog()},
+editWeek(el){const i=+el.dataset.i,f=el.dataset.f,w=this.data.weeks[i];if(!w)return;w[f]=(f==='label'||f==='topic')?el.value:parseInt(el.value,10)||null;this.rangesCache=null;this.save();this.renderCurrentWeek();const r=this.ranges()[i],c=el.closest('tr').querySelector('.ghint');if(c)c.innerHTML=this.fmtG(r.from)+'<br>'+this.fmtG(r.to)},
+addWeek(){this.data.weeks.push({id:'w'+Date.now().toString(36),label:'أسبوع جديد',fm:null,fd:null,tm:null,td:null,topic:'',holiday:false});this.rangesCache=null;this.save();this.render()},
+removeWeek(i){if(!confirm('حذف هذا الأسبوع من الخطة؟'))return;this.data.weeks.splice(i,1);this.rangesCache=null;this.save();this.render()},
+editTeacher(el){const i=+el.dataset.i,f=el.dataset.f,t=this.log[i];if(!t)return;t[f]=el.value;this.saveLog()},
 bulkStatus(el){const v=el.value,sel=g('logWeekSelect');if(!v||!sel||!sel.value)return;const w=sel.value,val=v==='__clear'?'':v;this.log.forEach(t=>{if(!t.weekStatus)t.weekStatus={};if(val)t.weekStatus[w]=val;else delete t.weekStatus[w]});this.saveLog();this.renderLog()},
 editTeacherWeekStatus(el){const i=+el.dataset.i,w=el.dataset.w,t=this.log[i];if(!t)return;if(!t.weekStatus)t.weekStatus={};t.weekStatus[w]=el.value;this.saveLog()},
 editTeacherWeekNote(el){const i=+el.dataset.i,w=el.dataset.w,t=this.log[i];if(!t)return;if(!t.weekNote)t.weekNote={};t.weekNote[w]=el.value;this.saveLog()},
@@ -514,12 +515,12 @@ addTeacher(){this.log.push({name:'',cls:'',weekStatus:{},weekNote:{}});this.save
 restoreDefaultTeachers(){const existing=new Set(this.log.map(t=>(t.name||'').trim()));let added=0;planDefaultLog().forEach(d=>{if(!existing.has(d.name.trim())){this.log.push(d);added++}});if(added){this.saveLog();this.renderLog();alert(`تمت إضافة ${added} معلم/معلمين كانوا ناقصين من القائمة الافتراضية (20 معلمًا)، دون التأثير على بقية البيانات.`)}else{alert('القائمة مكتملة بالفعل — جميع الأسماء الافتراضية الـ20 موجودة.')}},
 removeTeacher(i){if(!confirm('حذف هذا المعلم من الكشف؟'))return;this.log.splice(i,1);this.saveLog();this.renderLog()},
 saveMeta(){const yi=g('planYearInput');if(yi)this.data.year=parseInt(yi.value,10)||this.data.year;this.rangesCache=null;this.save();this.render();alert('تم حفظ إعدادات الخطة.')},
-toggleEdit(k){this[k]=!this[k];this.render()},
+toggleEdit(k){this[k]=!this[k];if(k==='editPlan'&&this.editPlan&&!this.data.weeks.length)this.addWeek();this.render()},
 print(id){this.back=[this.editPlan,this.editLog];this.editPlan=this.editLog=false;this.render();document.body.classList.add('printing-extra');g(id).classList.add('printing');window.print()},
 afterPrint(){document.body.classList.remove('printing-extra');$$('.printing').forEach(e=>e.classList.remove('printing'));if(this.back){[this.editPlan,this.editLog]=this.back;this.back=null;this.render()}},
 render(){const show=(id,on)=>{g(id).style.display=on?'':'none'};
 show('planAdmin',this.editPlan);show('logAddBtn',this.editLog);show('logRestoreBtn',this.editLog);
-g('planEditBtn').textContent=this.editPlan?'إنهاء تعديل الخطة':'تعديل الخطة';g('logEditBtn').textContent=this.editLog?'إنهاء تعديل الكشف':'تعديل الكشف';
+const has=this.data.weeks.length>0;show('planWeekCard',has);show('teacherLogCard',has);show('planTableWrap',has);show('planPrintBtn',has);show('planEmpty',!has&&!this.file&&!this.data.link);this.renderLink();g('planEditBtn').textContent=this.editPlan?'إنهاء التعبئة':(has?'تعديل الخطة':'تعبئة الخطة');g('logEditBtn').textContent=this.editLog?'إنهاء تعديل الكشف':'تعديل الكشف';
 g('planYearInput').value=this.data.year;this.renderCurrentWeek();this.renderTable();this.renderLog()}
 };
 window.addEventListener('beforeprint',()=>{if(activeSection==='plan')return;curSec().refresh();curSec().renderReportEv();document.title='تقرير - '+($('#'+curPfx()+'program').value.trim()||'الأمن والسلامة')});
